@@ -90,12 +90,12 @@
 
 -- 14. Izvadi visas atzīmes, kas ir 10.
 
-
+-- SELECT * FROM atzimes;
 
 
 -- 15. ★ Izvadi skolēnus, kuru id ir tieši 5 vai 12, neizmantojot OR.
 
-
+-- select * from skoleni where id in (5, 12);
 
 
 
@@ -156,6 +156,7 @@
 -- 25. Izvadi skolēnus, kuriem nav norādīts e-pasts.
 
 
+-- select * from skoleni where epasts is null;
 
 
 -- 26. ★ Izvadi skolēnus, kuru vārda otrais burts ir «n».
@@ -202,6 +203,8 @@
 -- ----------------------------------------------------------
 -- 11-023 · GROUP BY
 -- ----------------------------------------------------------
+
+-- Uzdevums: Kuri skolotāji māca cik priekšmetus?
 
 -- 33. Cik skolēnu ir katrā klasē?
 
