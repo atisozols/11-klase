@@ -18,20 +18,21 @@
 -- A1. Izvadi visus pulciņus.
 --     Pārbaudei: 8 rindas.
 
+-- github.com/atisozols/11-klase
+-- 02-datubazes
+-- atkartojums.sql
 
-
+-- SELECT * FROM pulcini;
 
 -- A2. Izvadi tikai skolotāju vārdus, uzvārdus un e-pastus.
 --     Pārbaudei: 12 rindas, 3 kolonnas.
 
-
-
+-- SELECT vards, uzvards, epasts FROM skolotaji;
 
 -- A3. Izvadi pulciņus, kuros ir vairāk nekā 15 vietu.
 --     Pārbaudei: 4 rindas.
 
-
-
+-- SELECT nosaukums FROM pulcini WHERE vietu_skaits > 15;
 
 -- A4. Izvadi skolēnus, kas mācās klasē ar id 4.
 --     Pārbaudei: 13 rindas.
@@ -48,7 +49,7 @@
 -- A6. ★ Izvadi skolēnus, kas NAV dzimuši 2009. gadā.
 --     Pārbaudei: 44 rindas.
 
-
+-- SELECT * FROM skoleni WHERE dzimsanas_gads != 2009;
 
 
 
@@ -59,19 +60,19 @@
 -- A7. Izvadi pulciņu nosaukumus un vietu skaitu, sakārtotus pēc vietu skaita dilstoši.
 --     Pārbaudei: pirmais ir Koris, pēdējā — Astronomija.
 
-
+-- SELECT * FROM pulcini ORDER BY vietu_skaits DESC;
 
 
 -- A8. Izvadi trīs pulciņus, kuros ir vismazāk vietu.
 --     Pārbaudei: Astronomija, Fotogrāfija, Robotika.
 
-
+-- SELECT * FROM pulcini ORDER BY vietu_skaits ASC LIMIT 3;
 
 
 -- A9. Izvadi visas dažādās nedēļas dienas, kurās notiek pulciņi, katru vienu reizi.
 --     Pārbaudei: 5 rindas.
 
-
+-- SELECT DISTINCT diena FROM pulcini;
 
 
 -- A10. Izvadi skolotājus, sakārtotus pēc vārda, tad pēc uzvārda.
@@ -100,13 +101,12 @@
 -- A13. Izvadi pulciņus, kas NENOTIEK ne otrdienā, ne trešdienā. Izmanto IN.
 --      Pārbaudei: 4 rindas.
 
-
-
+-- SELECT * FROM pulcini WHERE diena NOT IN ('otrdiena', 'trešdiena');
 
 -- A14. Izvadi skolotājus, kuru uzvārds beidzas ar «š».
 --      Pārbaudei: 3 rindas.
 
-
+-- SELECT * FROM skolotaji WHERE uzvards LIKE '%š';
 
 
 -- A15. Izvadi visas decembrī izliktās atzīmes, izmantojot LIKE.
@@ -141,7 +141,9 @@
 -- A19. Kāda ir vidējā atzīme matemātikā, noapaļota līdz vienam ciparam aiz komata?
 --      Pārbaudei: 6.8
 
+-- SELECT * FROM atzimes WHERE prieksmets_id = 2;
 
+-- SELECT AVG(atzime) FROM atzimes WHERE prieksmets_id = 2;
 
 
 -- A20. Kurš ir agrākais un vēlākais skolēnu dzimšanas gads?
