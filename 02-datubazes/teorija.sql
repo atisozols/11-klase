@@ -133,10 +133,10 @@
 -- -- HAVING filtrē GRUPAS, WHERE filtrē IERAKSTUS.
 -- --   WHERE  darbojas PIRMS grupēšanas
 -- --   HAVING darbojas PĒC grupēšanas
-SELECT skolens_id, COUNT(*) AS atzimju_skaits
-FROM atzimes
-GROUP BY skolens_id
-HAVING atzimju_skaits > 25;
+-- SELECT skolens_id, COUNT(*) AS atzimju_skaits
+-- FROM atzimes
+-- GROUP BY skolens_id
+-- HAVING atzimju_skaits > 25;
 
 -- -- Abi kopā: tikai rudens atzīmes, tad grupas ar vidējo virs 7
 -- SELECT skolens_id, ROUND(AVG(atzime), 2) AS videja
@@ -177,7 +177,8 @@ HAVING atzimju_skaits > 25;
 -- SELECT p.nosaukums AS prieksmets, a.atzime, a.datums
 -- FROM atzimes AS a
 -- INNER JOIN prieksmeti AS p ON a.prieksmets_id = p.id
--- WHERE a.skolens_id = 5;
+-- WHERE a.skolens_id = 5
+-- ORDER BY datums;
 
 -- -- Trīs tabulas: skolēns, priekšmets un atzīme vienā rindā
 -- SELECT s.vards, s.uzvards, p.nosaukums, a.atzime
@@ -212,7 +213,6 @@ HAVING atzimju_skaits > 25;
 -- SELECT p.nosaukums
 -- FROM pulcini AS p
 -- LEFT JOIN dalibnieki AS d ON p.id = d.pulcins_id
--- WHERE d.id IS NULL;
 
 
 -- -- ============================================================

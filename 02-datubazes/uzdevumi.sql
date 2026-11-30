@@ -269,8 +269,10 @@
 
 -- 43. Izvadi priekšmetus kopā ar skolotāja vārdu un uzvārdu.
 
-
-
+-- SELECT s.vards, s.uzvards, p.nosaukums 
+-- FROM prieksmeti p
+-- JOIN skolotaji s 
+-- ON p.skolotajs_id=s.id;
 
 -- 44. Izvadi visas skolēna ar id 5 atzīmes kopā ar priekšmeta nosaukumu.
 
@@ -279,8 +281,10 @@
 
 -- 45. Izvadi pulciņus kopā ar vadītāja vārdu un uzvārdu.
 
-
-
+-- SELECT s.vards, s.uzvards, p.nosaukums
+-- FROM pulcini p
+-- JOIN skolotaji s 
+-- ON p.skolotajs_id=s.id;
 
 -- 46. ★ Izvadi skolēna vārdu, priekšmeta nosaukumu un atzīmi — trīs tabulas vienā vaicājumā.
 
@@ -299,16 +303,21 @@
 
 -- 48. Izvadi skolēnus, kuriem nav nevienas atzīmes.
 
-
-
+-- SELECT * FROM skoleni s
+-- LEFT JOIN atzimes a 
+-- ON s.id=a.skolens_id
+-- WHERE atzime IS NULL;
 
 -- 49. Izvadi katra pulciņa dalībnieku skaitu, arī tiem pulciņiem, kuros dalībnieku nav.
 
-
-
+SELECT p.nosaukums, COUNT(s.vards) AS skaits FROM pulcini p
+LEFT JOIN dalibnieki d
+ON p.id = d.pulcins_id
+LEFT JOIN skoleni s
+ON s.id=d.skolens_id
+GROUP BY p.nosaukums;
 
 -- 50. Izvadi katras klases skolēnu vidējo atzīmi, sakārtotu dilstoši.
-
 
 
 
