@@ -4,10 +4,14 @@
 -- Vaicājumi vienai tabulai: SELECT, WHERE, ORDER BY, LIMIT,
 -- DISTINCT, AND/OR/IN/BETWEEN/LIKE/NULL, agregātfunkcijas,
 -- GROUP BY un HAVING.
+-- Otrā puse (A31–A52): saistītas tabulas (JOIN, LEFT JOIN),
+-- JOIN kopā ar GROUP BY, CREATE TABLE, INSERT, UPDATE.
 -- Datubāze: skola.db. Teorija un piemēri: teorija.sql
 --
 -- Pie katra uzdevuma norādīts rezultāts pārbaudei. Ja tavs
 -- rezultāts atšķiras, vispirms pārlasi nosacījumu.
+--
+-- Pārbaudes darbs 15.12. — abas puses.
 -- ==========================================================
 
 
@@ -215,3 +219,198 @@
 -- A30. ★ Cik skolēnu ir saņēmuši vismaz trīs atzīmes, kas ir 4 vai zemākas? Izvadi viņu id
 --      un šādu atzīmju skaitu.
 --      Pārbaudei: 12 rindas.
+
+
+
+
+-- ==========================================================
+-- TURPINĀJUMS — SAISTĪTAS TABULAS UN TABULU IZVEIDE
+-- ==========================================================
+-- JOIN, LEFT JOIN, JOIN kopā ar GROUP BY, CREATE TABLE,
+-- INSERT, UPDATE, DELETE.
+-- Šī ir pārbaudes darba (15.12.) otrā puse.
+--
+-- UZMANĪBU: no A46 uzdevumi maina datubāzi. Vispirms izveido
+-- kopiju un strādā ar to:  cp skola.db mana.db
+-- ==========================================================
+
+
+-- ----------------------------------------------------------
+-- JOIN · divas tabulas
+-- ----------------------------------------------------------
+
+-- A31. Katram skolēnam izvadi vārdu, uzvārdu un klases nosaukumu.
+--      Sakārto pēc klases, tad pēc uzvārda.
+--      Pārbaudei: 67 rindas, pirmais Gustavs Auziņš no 10.a.
+
+
+
+
+-- A32. Katram priekšmetam izvadi nosaukumu un skolotāja vārdu, uzvārdu.
+--      Pārbaudei: 10 rindas. Angļu valodu māca Līva Balodie.
+
+
+
+
+-- A33. Katram pulciņam izvadi nosaukumu, dienu un skolotāja uzvārdu.
+--      Pārbaudei: 8 rindas. Basketbolu vada Riekstiņš, trešdienā.
+
+
+
+
+-- A34. Katrai klasei izvadi nosaukumu un audzinātāja vārdu, uzvārdu.
+--      Pārbaudei: 6 rindas. 10.b audzinātājs ir Emīls Auziņš.
+
+
+
+
+-- A35. Izvadi 11.b klases skolēnu vārdus un uzvārdus. Klasi atrodi pēc
+--      nosaukuma, nevis pēc id.
+--      Pārbaudei: 13 rindas.
+
+
+
+
+-- ----------------------------------------------------------
+-- JOIN · trīs tabulas
+-- ----------------------------------------------------------
+
+-- A36. Izvadi, kurš skolēns (uzvārds) ir pieteicies kuram pulciņam.
+--      Sakārto pēc pulciņa nosaukuma, tad pēc uzvārda.
+--      Pārbaudei: 46 rindas.
+
+
+
+
+-- A37. Izvadi visus desmitniekus: skolēna vārds, uzvārds un priekšmets.
+--      Pārbaudei: 49 rindas.
+
+
+
+
+-- ----------------------------------------------------------
+-- LEFT JOIN · kad vajag arī to, kam nav pāra
+-- ----------------------------------------------------------
+
+-- A38. Kuriem pulciņiem nav neviena dalībnieka?
+--      Pārbaudei: 2 rindas — Astronomija un Teātris.
+--      Padoms: LEFT JOIN un WHERE ... IS NULL.
+
+
+
+
+-- A39. Kuri skolēni nav nevienā pulciņā? Izvadi vārdu un uzvārdu.
+--      Pārbaudei: 31 rinda.
+
+
+
+
+-- A40. Kuri skolotāji nemāca nevienu priekšmetu?
+--      Pārbaudei: 4 rindas.
+
+
+
+
+-- ----------------------------------------------------------
+-- JOIN + GROUP BY
+-- ----------------------------------------------------------
+
+-- A41. Cik skolēnu ir katrā klasē? Izvadi klases nosaukumu un skaitu.
+--      Pārbaudei: 6 rindas. 10.a — 11, 10.b — 13, 11.a — 10.
+
+
+
+
+-- A42. Kāda ir vidējā atzīme katrā klasē? Noapaļo līdz 2 cipariem,
+--      sakārto no augstākās.
+--      Pārbaudei: 6 rindas. Augstākā 12.b — 6.76, zemākā 12.a — 6.57.
+
+
+
+
+-- A43. Katram priekšmetam izvadi nosaukumu, skolotāja uzvārdu, vidējo
+--      atzīmi (2 cipari) un atzīmju skaitu. Sakārto pēc vidējās dilstoši.
+--      Pārbaudei: 10 rindas. Programmēšana — Riekstiņš, 6.88, 103 atzīmes.
+
+
+
+
+-- A44. Pulciņu noslodze: nosaukums, vietu skaits, cik vietas aizņemtas un
+--      cik brīvas. Sakārto pēc brīvo vietu skaita.
+--      Pārbaudei: 8 rindas. Korim 11 dalībnieki un 29 brīvas vietas;
+--      Teātrim 0 un 18.
+
+
+
+
+-- A45. Kuri skolotāji vada vairāk nekā vienu pulciņu? Izvadi uzvārdu,
+--      pulciņu skaitu un kopējo vietu skaitu viņu pulciņos.
+--      Pārbaudei: 2 rindas — Riekstiņš (2, 27) un Sproģis (2, 18).
+
+
+
+
+-- ----------------------------------------------------------
+-- CREATE TABLE
+-- ----------------------------------------------------------
+-- No šeit uzdevumi maina datubāzi. Strādā ar kopiju!
+
+-- A46. Izveido tabulu kabineti:
+--        id           — primārā atslēga
+--        numurs       — teksts, obligāts, nedrīkst atkārtoties
+--        stavs        — vesels skaitlis, obligāts
+--        vietu_skaits — vesels skaitlis, obligāts
+--      Pārbaudei: PRAGMA table_info(kabineti); dod 4 rindas.
+
+
+
+
+-- A47. Izveido tabulu nodarbibas, kas saista priekšmetu ar kabinetu:
+--        id, prieksmets_id, kabinets_id, diena, laiks
+--      prieksmets_id un kabinets_id ir ārējās atslēgas uz attiecīgajām
+--      tabulām. diena drīkst būt tikai darbdiena — pievieno CHECK.
+--      Pārbaudei: mēģini ievietot dienu 'sestdiena' — datubāzei tas
+--      jānoraida.
+
+
+
+
+-- A48. Pievieno tabulai pulcini kolonnu kabinets_id.
+--      Padoms: ALTER TABLE ... ADD COLUMN.
+
+
+
+
+-- ----------------------------------------------------------
+-- INSERT, UPDATE, DELETE
+-- ----------------------------------------------------------
+
+-- A49. Ievieto tabulā kabineti trīs kabinetus ar vienu INSERT:
+--        201 (2. stāvs, 30 vietas), 202 (2. stāvs, 24), 310 (3. stāvs, 18).
+--      Pārbaudei: SELECT COUNT(*) FROM kabineti; dod 3.
+
+
+
+
+-- A50. Ievieto nodarbību: Programmēšana, kabinets 310, otrdiena, 09:40.
+--      Nedrīksti rakstīt id skaitļus — atrodi tos vaicājumā pēc nosaukuma
+--      un numura.
+--      Pārbaudei: nodarbības prieksmets_id atbilst Programmēšanai.
+
+
+
+
+-- A51. Visiem skolēniem, kuriem nav e-pasta, izveido to pēc shēmas
+--      vards.uzvards@trvg.lv (ar mazajiem burtiem).
+--      Pārbaudei: izmainītas 6 rindas; pēc tam neviens skolēns nav bez
+--      e-pasta.
+--      Padoms: || savieno tekstu, LOWER() pārveido mazajos burtos.
+--      Pajautā sev: kas notiek ar garumzīmēm? Vai tāds e-pasts strādātu?
+
+
+
+
+-- A52. ★ Izveido tabulu pulcinu_kopsavilkums (nosaukums, dalibnieki,
+--      brivas_vietas) un aizpildi to ar VIENU INSERT, kas ņem datus no
+--      pulcini un dalibnieki — nevis ar roku ierakstītiem skaitļiem.
+--      Pārbaudei: 8 rindas; Koris 11 un 29; Teātris 0 un 18.
