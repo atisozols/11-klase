@@ -243,33 +243,38 @@
 --      Sakārto pēc klases, tad pēc uzvārda.
 --      Pārbaudei: 67 rindas, pirmais Gustavs Auziņš no 10.a.
 
-
+-- SELECT s.vards, s.uzvards, k.nosaukums FROM skoleni s
+-- JOIN klases k ON s.klase_id=k.id;
 
 
 -- A32. Katram priekšmetam izvadi nosaukumu un skolotāja vārdu, uzvārdu.
 --      Pārbaudei: 10 rindas. Angļu valodu māca Līva Balodie.
 
-
+-- SELECT p.nosaukums, s.vards, s.uzvards FROM prieksmeti p
+-- JOIN skolotaji s ON p.skolotajs_id = s.id;
 
 
 -- A33. Katram pulciņam izvadi nosaukumu, dienu un skolotāja uzvārdu.
 --      Pārbaudei: 8 rindas. Basketbolu vada Riekstiņš, trešdienā.
 
-
+-- SELECT p.nosaukums, p.diena, s.uzvards FROM pulcini p
+-- JOIN skolotaji s ON p.skolotajs_id = s.id;
 
 
 -- A34. Katrai klasei izvadi nosaukumu un audzinātāja vārdu, uzvārdu.
 --      Pārbaudei: 6 rindas. 10.b audzinātājs ir Emīls Auziņš.
 
-
+-- SELECT k.nosaukums, s.vards, s.uzvards FROM klases k
+-- JOIN skolotaji s ON k.audzinatajs_id = s.id;
 
 
 -- A35. Izvadi 11.b klases skolēnu vārdus un uzvārdus. Klasi atrodi pēc
 --      nosaukuma, nevis pēc id.
 --      Pārbaudei: 13 rindas.
 
-
-
+-- SELECT s.vards, s.uzvards, k.nosaukums FROM skoleni s
+-- JOIN klases k ON s.klase_id = k.id
+-- WHERE k.nosaukums = '11.b';
 
 -- ----------------------------------------------------------
 -- JOIN · trīs tabulas
@@ -279,13 +284,19 @@
 --      Sakārto pēc pulciņa nosaukuma, tad pēc uzvārda.
 --      Pārbaudei: 46 rindas.
 
-
-
+-- SELECT s.uzvards, p.nosaukums FROM skoleni s
+-- JOIN dalibnieki d ON s.id = d.skolens_id
+-- JOIN pulcini p ON d.pulcins_id = p.id
+-- ORDER BY p.nosaukums, s.uzvards;
 
 -- A37. Izvadi visus desmitniekus: skolēna vārds, uzvārds un priekšmets.
 --      Pārbaudei: 49 rindas.
 
-
+-- SELECT s.vards, s.uzvards, p.nosaukums 
+-- FROM skoleni s
+-- JOIN atzimes a ON s.id = a.skolens_id
+-- JOIN prieksmeti p ON a.prieksmets_id = p.id
+-- WHERE a.atzime = 10;
 
 
 -- ----------------------------------------------------------
@@ -296,19 +307,23 @@
 --      Pārbaudei: 2 rindas — Astronomija un Teātris.
 --      Padoms: LEFT JOIN un WHERE ... IS NULL.
 
-
-
+-- SELECT p.nosaukums FROM pulcini p 
+-- LEFT JOIN dalibnieki d ON p.id = d.pulcins_id 
+-- WHERE d.skolens_id IS NULL;
 
 -- A39. Kuri skolēni nav nevienā pulciņā? Izvadi vārdu un uzvārdu.
 --      Pārbaudei: 31 rinda.
 
-
-
+-- SELECT * FROM skoleni s
+-- LEFT JOIN dalibnieki d ON s.id = d.skolens_id
+-- WHERE d.skolens_id IS NULL;
 
 -- A40. Kuri skolotāji nemāca nevienu priekšmetu?
 --      Pārbaudei: 4 rindas.
 
-
+-- SELECT * FROM skolotaji s
+-- LEFT JOIN prieksmeti p ON s.id = p.skolotajs_id
+-- WHERE p.skolotajs_id IS NULL;
 
 
 -- ----------------------------------------------------------
@@ -318,15 +333,20 @@
 -- A41. Cik skolēnu ir katrā klasē? Izvadi klases nosaukumu un skaitu.
 --      Pārbaudei: 6 rindas. 10.a — 11, 10.b — 13, 11.a — 10.
 
-
+-- SELECT k.nosaukums, COUNT(*) AS skolenu_skaits FROM skoleni s
+-- JOIN klases k ON s.klase_id = k.id
+-- GROUP BY k.nosaukums;
 
 
 -- A42. Kāda ir vidējā atzīme katrā klasē? Noapaļo līdz 2 cipariem,
 --      sakārto no augstākās.
 --      Pārbaudei: 6 rindas. Augstākā 12.b — 6.76, zemākā 12.a — 6.57.
 
-
-
+SELECT k.nosaukums, ROUND(AVG(atzime), 2) AS vid_atzime FROM klases k
+JOIN skoleni s ON s.klase_id = k.id
+JOIN atzimes a ON a.skolens_id = s.id
+GROUP BY k.id
+ORDER BY vid_atzime DESC;
 
 -- A43. Katram priekšmetam izvadi nosaukumu, skolotāja uzvārdu, vidējo
 --      atzīmi (2 cipari) un atzīmju skaitu. Sakārto pēc vidējās dilstoši.
